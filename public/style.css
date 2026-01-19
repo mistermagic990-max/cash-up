@@ -1,0 +1,167 @@
+:root {
+    --bg-dark: #0f1223;
+    --bg-main: #1c213f;
+    --bg-light: #2c325c;
+    --text-primary: #ffffff;
+    --text-secondary: #a9aedb;
+    --accent-blue: #4a90e2;
+    --green: #2ecc71;
+    --red: #e74c3c;
+    --gold: #f1c40f;
+    --border-color: rgba(255, 255, 255, 0.1);
+}
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-primary);
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+/* --- Фон и эффекты --- */
+.background-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: url('/img/global-bg.jpg') no-repeat center center; background-size: cover; filter: brightness(0.6); z-index: -2; }
+#snow-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; }
+#stars-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 2; }
+
+/* --- Основной layout --- */
+.container { width: 100%; max-width: 1400px; display: flex; flex-direction: column; height: 90vh; min-height: 700px; background: rgba(28, 33, 63, 0.85); border: 1px solid var(--border-color); border-radius: 12px; backdrop-filter: blur(10px); }
+header { display: flex; justify-content: space-between; align-items: center; padding: 15px 25px; border-bottom: 1px solid var(--border-color); }
+.logo { font-size: 1.5rem; font-weight: bold; }
+.user-info { display: flex; align-items: center; gap: 20px; }
+.balance { background: var(--bg-light); padding: 8px 15px; border-radius: 8px; }
+nav a { color: var(--text-secondary); text-decoration: none; padding: 8px 12px; border-radius: 6px; }
+nav a.active { color: var(--text-primary); background-color: var(--accent-blue); }
+main { display: flex; gap: 20px; flex-grow: 1; padding: 20px; overflow: hidden; }
+
+/* --- Панели --- */
+/* ИЗМЕНЕНИЕ ЗДЕСЬ */
+.left-panel {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    /* Убираем центрирование, чтобы flex-grow работал правильно */
+}
+.right-panel { width: 350px; background-color: var(--bg-main); padding: 20px; border-radius: 12px; display: flex; flex-direction: column; flex-shrink: 0; }
+
+/* --- Стили игры --- */
+/* ИЗМЕНЕНИЕ ЗДЕСЬ */
+#history-bar { 
+    display: flex; 
+    gap: 8px; 
+    padding-bottom: 15px; 
+    overflow-x: auto;
+    /* Центрируем и ограничиваем ширину, чтобы соответствовать окну */
+    align-self: center;
+    width: 100%;
+    max-width: calc((90vh - 120px) * 1); /* Ширина = высоте окна */
+}
+.history-item { padding: 5px 10px; border-radius: 5px; font-weight: bold; color: white; flex-shrink: 0; }
+.history-item.red { background-color: var(--red); }
+.history-item.green { background-color: var(--green); }
+.history-item.gold { background-color: var(--gold); }
+
+/* ФИНАЛЬНОЕ ИСПРАВЛЕНИЕ РАЗМЕРА */
+.game-window {
+    flex-grow: 1;
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+    
+    /* ДОБАВЛЕНА ЭТА СТРОКА */
+    min-height: 0;
+    
+    aspect-ratio: 1 / 1;
+    align-self: center;
+}
+
+.game-bg-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.game-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 10; }
+.multiplier-display { font-size: 5em; font-weight: bold; text-shadow: 0 0 15px rgba(255, 255, 255, 0.5); transition: color 0.3s; }
+.multiplier-display.crashed { color: var(--red); }
+.game-info { font-size: 1.2rem; color: var(--text-secondary); margin-top: 10px; background: rgba(0,0,0,0.4); padding: 5px 15px; border-radius: 20px; }
+.rocket { width: 20%; max-width: 150px; height: auto; position: absolute; bottom: 5%; left: 2%; transform: rotate(30deg); z-index: 5; opacity: 1; transition: all 0.1s linear; }
+.rocket img { width: 100%; }
+
+/* --- Панель управления --- */
+.controls { display: flex; flex-direction: column; gap: 10px; }
+.input-group { margin-bottom: 5px; }
+.input-group label { display: block; margin-bottom: 5px; color: var(--text-secondary); }
+input[type="number"], input[type="text"], input[type="email"], input[type="tel"], input[type="password"] { width: 100%; background-color: var(--bg-dark); border: 1px solid var(--bg-light); color: var(--text-primary); padding: 12px; border-radius: 6px; font-size: 1rem; }
+input:disabled { background-color: #2a3052; color: #a0a0a0; }
+.quick-bet-label { color: var(--text-secondary); font-size: 0.9em; margin-bottom: -5px; }
+.quick-bet-buttons { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 5px; }
+.quick-bet-buttons button { background: var(--bg-light); border: none; color: var(--text-secondary); padding: 8px; border-radius: 6px; cursor: pointer; }
+.button-group { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-top: 10px; }
+.button-group button { background: var(--bg-light); border: none; color: var(--text-secondary); padding: 8px; border-radius: 6px; cursor: pointer; }
+.btn-bet, .btn-cashout { width: 100%; padding: 15px; border: none; border-radius: 6px; font-size: 1.1rem; font-weight: bold; cursor: pointer; transition: background-color 0.2s; margin-top: 10px; }
+.btn-bet { background-color: var(--green); color: white; }
+.btn-bet:disabled { background-color: #555; cursor: not-allowed; }
+.btn-cashout { background-color: var(--accent-blue); color: white; }
+
+/* --- Список игроков --- */
+.players-panel { flex-grow: 1; overflow-y: auto; margin-top: 20px; border-top: 1px solid var(--border-color); padding-top: 20px; }
+.players-panel h3 { margin-bottom: 10px; }
+#players-list { list-style: none; }
+#players-list li { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid var(--border-color); }
+#players-list li:last-child { border-bottom: none; }
+
+/* --- Профиль и другие виды --- */
+.view-hidden { display: none !important; }
+#profile-view main { justify-content: center; align-items: center; }
+.profile-container { width: 100%; max-width: 450px; background-color: var(--bg-main); padding: 20px; border-radius: 12px; display: flex; flex-direction: column; }
+.profile-header { display: flex; align-items: center; gap: 20px; margin-bottom: 30px; padding-bottom: 20px; border-bottom: 1px solid var(--border-color); }
+.profile-avatar-img { width: 80px; height: 80px; border-radius: 50%; border: 2px solid var(--accent-blue); object-fit: cover; }
+.profile-wallet-buttons { display: flex; flex-direction: column; gap: 10px; width: 100%; }
+.profile-footer { margin-top: auto; padding-top: 20px; border-top: 1px solid var(--border-color); text-align: center; }
+.btn-logout { width: 100%; background-color: var(--red); color: white; padding: 15px; border: none; border-radius: 6px; font-size: 1.1rem; font-weight: bold; cursor: pointer; }
+.support-link { display: flex; align-items: center; justify-content: center; gap: 10px; margin-top: 15px; color: var(--text-secondary); text-decoration: none; }
+.support-link:hover { color: var(--accent-blue); }
+.support-icon {
+    width: 40px;  /* Увеличили с 24px */
+    height: 40px; /* Увеличили с 24px */
+    border-radius: 50%; /* Сделали иконку круглой */
+}
+
+/* --- Уведомления и прочее --- */
+#toast-container { position: fixed; top: 20px; right: 20px; z-index: 1000; }
+.toast { padding: 15px 20px; margin-bottom: 10px; border-radius: 8px; color: white; font-weight: bold; }
+.toast.success { background-color: var(--green); }
+.toast.error { background-color: var(--red); }
+.path-multiplier { position: absolute; z-index: 6; /* ... */}
+
+/* --- Стили для страницы авторизации --- */
+.auth-wrapper { display: flex; justify-content: center; align-items: center; width: 100vw; height: 100vh; padding: 20px; }
+.auth-container { width: 100%; max-width: 400px; padding: 30px; background: rgba(28, 33, 63, 0.85); border: 1px solid var(--border-color); border-radius: 12px; backdrop-filter: blur(10px); text-align: center; z-index: 100; }
+.auth-container.hidden, #register-container.hidden, #login-container.hidden { display: none; }
+.auth-container h2 { margin-bottom: 25px; }
+.auth-container form { text-align: left; }
+.auth-container a { color: var(--accent-blue); text-decoration: none; font-weight: bold; }
+.error-text { color: var(--red); min-height: 20px; margin-bottom: 15px; text-align: center; font-size: 0.9em; }
+.auth-switch { margin-top: 20px; font-size: 0.9em; }
+.logo {
+    display: flex;
+    align-items: center; /* Выравнивает текст и картинку по вертикали */
+    gap: 12px;           /* Добавляет отступ между текстом и картинкой */
+}
+
+/* Задаем размер для нашей новой картинки-логотипа */
+.logo-img {
+    height: 75px; /* Можете изменить высоту, если нужно */
+    width: auto;  /* Ширина подстроится автоматически */
+}

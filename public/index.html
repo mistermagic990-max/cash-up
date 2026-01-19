@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale="1.0">
+    <title>Crash Game</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="client.js"></script>
+</head>
+<body>
+    <!-- Фоновые эффекты -->
+    <div class="background-overlay"></div>
+    <canvas id="snow-canvas"></canvas>
+
+    <!-- Основной контейнер приложения -->
+    <div class="container">
+        <header>
+            <div class="logo">CASH-UP
+       <img src="/img/logo.png" alt="Logo" class="logo-img">
+</div>
+            <div class="user-info">
+                <div class="balance">Баланс: <span id="balance-display">0.00 ₽</span></div>
+                <nav>
+                    <a href="#" id="nav-crash" class="active">Crash</a>
+                    <a href="#" id="nav-profile">Профиль</a>
+                </nav>
+            </div>
+        </header>
+
+        <!-- Этот контейнер будет переключать видимость -->
+        <div id="crash-view">
+            <main>
+                <!-- Левая панель с игрой -->
+                <div class="left-panel">
+                    <div id="history-bar">
+                        <!-- История множителей -->
+                    </div>
+                    <div class="game-window">
+                        <!-- ФИНАЛЬНОЕ ИСПРАВЛЕНИЕ: Используем ваш локальный <video> -->
+                        <video autoplay muted loop playsinline class="game-bg-video">
+                            <source src="/video/background.mp4" type="video/mp4">
+                        </video>
+                        <canvas id="stars-canvas"></canvas>
+                        <div id="rocket" class="rocket">
+                            <img src="/img/rocket.png" alt="Ракета">
+                        </div>
+                        <div class="game-overlay">
+                            <h1 id="multiplier-display" class="multiplier-display">1.00x</h1>
+                            <p id="game-info" class="game-info">Ожидание...</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Правая панель с управлением (без изменений) -->
+                <div class="right-panel">
+                    <div class="controls">
+                        <div class="input-group">
+                            <label for="bet-amount">Сумма ставки</label>
+                            <input type="number" id="bet-amount" value="100">
+                        </div>
+                        <label class="quick-bet-label">Быстрые ставки:</label>
+                        <div class="quick-bet-buttons" id="quick-bet-plus">
+                            <button data-value="10">+10</button>
+                            <button data-value="50">+50</button>
+                            <button data-value="100">+100</button>
+                            <button data-value="500">+500</button>
+                        </div>
+                        <div class="quick-bet-buttons" id="quick-bet-minus">
+                            <button data-value="-10">-10</button>
+                            <button data-value="-50">-50</button>
+                            <button data-value="-100">-100</button>
+                            <button data-value="-500">-500</button>
+                        </div>
+                        <div class="button-group" id="bet-modifiers">
+                            <button data-action="min">Min</button>
+                            <button data-action="half">1/2</button>
+                            <button data-action="double">x2</button>
+                            <button data-action="max">Max</button>
+                        </div>
+                        <div class="input-group">
+                            <label for="auto-cashout">Авто-вывод (x)</label>
+                            <input type="number" id="auto-cashout" placeholder="2.00" step="0.01">
+                        </div>
+                        <button id="bet-button" class="btn-bet">Сделать ставку</button>
+                    </div>
+
+                    <div class="players-panel">
+                        <h3>Игроки в раунде (<span id="players-count">0</span>)</h3>
+                        <ul id="players-list"></ul>
+                    </div>
+                </div>
+            </main>
+        </div>
+        
+        <!-- ВИД ПРОФИЛЯ (без изменений) -->
+       <!-- ЭТО ПРАВИЛЬНЫЙ КОД -->
+<div id="profile-view" class="view-hidden">
+    <main>
+        <div class="profile-container">
+            <div class="profile-header">
+                
+                <div class="profile-wallet-buttons">
+                    <button class="btn-bet">Депозит</button>
+                    <button class="btn-bet" style="background-color: var(--gold);">Вывод</button>
+                </div>
+            </div>
+            <h3>Настройки профиля</h3>
+            <div class="input-group">
+                <label for="profile-nickname">Никнейм</label>
+                <input type="text" id="profile-nickname" autocomplete="off">
+            </div>
+            <div class="input-group">
+                <label for="profile-email">Электронная почта</label>
+                <input type="email" id="profile-email" disabled>
+            </div>
+            <div class="input-group">
+                <label for="profile-phone">Номер телефона</label>
+                <input type="tel" id="profile-phone" disabled>
+            </div>
+            <div class="profile-footer">
+                <button id="logout-button" class="btn-logout">Выйти из аккаунта</button>
+                <a href="#" class="support-link">
+                    <!-- 2. ИКОНКА ПОДДЕРЖКИ (ТЕЛЕГРАМ) -->
+                    <img src="/img/support-icon.png" alt="Support" class="support-icon">
+                    Связаться с поддержкой
+                </a>
+            </div>
+        </div>
+    </main>
+</div>
+
+
+    <!-- Контейнер для уведомлений -->
+    <div id="toast-container"></div>
+</body>
+</html>
